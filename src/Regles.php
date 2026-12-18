@@ -64,4 +64,50 @@ class Regles
 
         return null;
     }
+
+    public static function verifierR3(array $saisie, string $dateJour): ?string
+    {
+        $jour  = self::lireDate($dateJour);
+        $debut = self::lireDate($saisie['date_debut']);
+
+        if ($jour === null || $debut === null) {
+            return 'R3 : la date du jour ou la date de début est invalide.';
+        }
+
+        $ecart = (int) $jour->diff($debut)->format('%r%a');
+        if ($ecart < 2) {
+            return 'R3 : la réservation doit commencer au moins 2 jours après la date du jour.';
+        }
+
+        return null;
+    }
+
+    
+    public static function verifierR4(PDO $pdo, array $saisie): ?string
+    {
+        $demandes = (int) $saisie['couverts'];
+        $jour = new DateTime($saisie['date_debut']);
+        $fin  = new DateTime($saisie['date_fin']);
+
+        $stmt = $pdo->prepare(
+            "SELECT COALESCE(SUM(couverts), 0)
+               FROM reservations
+              WHERE statut = 'confirmee'
+                AND date_debut <= :jour
+                AND date_fin   >= :jour"
+        );
+
+        while ($jour <= $fin) {
+            $stmt->execute([':jour' => $jour->format('Y-m-d')]);
+            $dejaReserves = (int) $stmt->fetchColumn();
+
+            if ($dejaReserves + $demandes > 120) {
+                return 'R4 : plus assez de places le ' . $jour->format('Y-m-d')
+                    . ' (' . $dejaReserves . ' déjà réservés, 120 au maximum).';
+            }
+            $jour->modify('+1 day');
+        }
+
+        return null;
+    }
 }

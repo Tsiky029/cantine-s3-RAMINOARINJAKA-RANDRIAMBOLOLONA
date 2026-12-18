@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A |RAMINOARINJAKA Tsiky Nanie | ETU4985 |Tsiky029 |
+| Étudiant B |RANDRIAMBOLOLONA Andianintsoa Solofo Hantatiana | ETU5060 |Antso001 |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Tsiky029/cantine-s3-RAMINOARINJAKA-RANDRIAMBOLOLONA
 
 ---
 

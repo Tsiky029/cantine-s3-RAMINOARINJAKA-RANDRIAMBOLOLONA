@@ -6,7 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\Regles;
-
+use DateTime;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -72,6 +72,18 @@ Flight::route('POST /reserver', function () {
         $saisie,
         $dateJour
     );
+
+    $message = Regles::verifierR3($saisie, $dateJour);
+    if ($message !== null) {
+        afficherAccueil($message, 'erreur', $saisie, $dateJour);
+        return;
+    }
+
+        $message = Regles::verifierR4(Database::connexion(), $saisie);
+    if ($message !== null) {
+        afficherAccueil($message, 'erreur', $saisie, $dateJour);
+        return;
+    }
 });
 
 
